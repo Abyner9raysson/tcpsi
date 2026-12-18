@@ -2056,7 +2056,7 @@ function renderLoginPrev(){
   aplicarMarca();
   const hj=hoje(),it=DB.ag.filter(a=>a.data===hj&&ocupa(a)&&fimAg(a)>agora()).sort((a,b)=>a.hora.localeCompare(b.hora)).slice(0,3);
   $('#loginPrev').innerHTML=(it.length?it:DB.ag.filter(a=>a.data>hj&&ocupa(a)).sort((a,b)=>(a.data+a.hora).localeCompare(b.data+b.hora)).slice(0,3))
-    .map(a=>`<div><span>${esc(nCurto(a.paciente))} · ${esc(servNome(a.servico))}</span><b>${a.hora}</b></div>`).join('');
+    .map(a=>`<div><span>${esc(a.tipoNome||servNome(a.servico))}</span><b>${a.hora}</b></div>`).join('');
 }
 function loginErro(m){$('#loginErrTxt').textContent=m;$('#loginErr').classList.add('show')}
 function mostrarTrava(em){
