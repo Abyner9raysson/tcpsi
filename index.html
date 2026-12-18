@@ -151,6 +151,15 @@ select.input{padding:0 12px;appearance:auto}
 .barra.on{transform:none}
 .barra-in{max-width:1240px;margin:0 auto;padding:8px var(--pg);display:flex;align-items:center;justify-content:space-between;gap:16px}
 .nav-acoes{display:flex;align-items:center;gap:12px}
+/* acesso da equipe: só o ícone; o nome aparece ao passar o mouse ou focar */
+.nav-conta{position:relative;display:inline-grid;place-items:center;flex:none;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:none;color:var(--base);cursor:pointer}
+.nav-conta::before{content:"";position:absolute;inset:3px;border-radius:50%;background:rgba(128,92,68,.13);opacity:0;transform:scale(.55);transition:opacity .3s var(--ease),transform .4s var(--ease)}
+.nav-conta:hover::before,.nav-conta:focus-visible::before{opacity:1;transform:none}
+.nav-conta .ph{position:relative;width:22px;height:22px;transition:transform .4s var(--ease)}
+.nav-conta:hover .ph{transform:translateY(-1px)}
+.nav-dica{position:absolute;top:calc(100% + 6px);left:50%;padding:6px 10px;border-radius:8px;background:var(--tinta);color:var(--simplicidade);font:500 12px/1.2 var(--sans);letter-spacing:.02em;white-space:nowrap;pointer-events:none;opacity:0;transform:translate(-50%,-4px);transition:opacity .25s var(--ease),transform .35s var(--ease)}
+.nav-conta:hover .nav-dica,.nav-conta:focus-visible .nav-dica{opacity:1;transform:translate(-50%,0)}
+@media(hover:none){.nav-dica{display:none}}
 
 /* ---------- menu (celular e tablet) ----------
    O painel cobre a tela e a página fica presa exatamente onde estava;
@@ -534,6 +543,13 @@ html:not(.mov) .linha::before{transform:none}
 /* celular: na barra fixa ficam só o nome e o menu; o agendar vai para dentro do menu */
 @media(max-width:480px){
   .barra .bt-sm{display:none}
+}
+/* celular: ao lado do ícone da equipe, o menu fica só com as duas barras
+   (a palavra "Menu" continua para leitor de tela) */
+@media(max-width:400px){
+  .nav-acoes .menu-bt{justify-content:center;width:44px;padding:0}
+  .nav-acoes .menu-rot{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
+  .nav-acoes{gap:4px}
 }
 /* tela bem estreita: o nome quebra em duas linhas para caber ao lado do menu */
 @media(max-width:350px){
@@ -1021,6 +1037,7 @@ dialog::backdrop{background:rgba(15,26,22,.4);backdrop-filter:blur(3px);-webkit-
   <symbol id="ph-arrow-right" viewBox="0 0 256 256"><path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"/></symbol>
   <symbol id="ph-arrow-up-right" viewBox="0 0 256 256"><path d="M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z"/></symbol>
   <symbol id="ph-calendar-plus" viewBox="0 0 256 256"><path d="M208,32H184V24a8,8,0,0,0-16,0v8H88V24a8,8,0,0,0-16,0v8H48A16,16,0,0,0,32,48V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V48A16,16,0,0,0,208,32ZM72,48v8a8,8,0,0,0,16,0V48h80v8a8,8,0,0,0,16,0V48h24V80H48V48ZM208,208H48V96H208V208Zm-48-56a8,8,0,0,1-8,8H136v16a8,8,0,0,1-16,0V160H104a8,8,0,0,1,0-16h16V128a8,8,0,0,1,16,0v16h16A8,8,0,0,1,160,152Z"/></symbol>
+  <symbol id="ph-user" viewBox="0 0 256 256"><path d="M230.92,212c-15.23-26.33-38.7-45.21-66.09-54.16a72,72,0,1,0-73.66,0C63.78,166.78,40.31,185.66,25.08,212a8,8,0,1,0,13.85,8c18.84-32.56,52.14-52,89.07-52s70.23,19.44,89.07,52a8,8,0,1,0,13.85-8ZM72,96a56,56,0,1,1,56,56A56.06,56.06,0,0,1,72,96Z"/></symbol>
   <symbol id="ph-caret-left" viewBox="0 0 256 256"><path d="M165.66,202.34a8,8,0,0,1-11.32,11.32l-80-80a8,8,0,0,1,0-11.32l80-80a8,8,0,0,1,11.32,11.32L91.31,128Z"/></symbol>
   <symbol id="ph-caret-right" viewBox="0 0 256 256"><path d="M181.66,133.66l-80,80a8,8,0,0,1-11.32-11.32L164.69,128,90.34,53.66a8,8,0,0,1,11.32-11.32l80,80A8,8,0,0,1,181.66,133.66Z"/></symbol>
   <symbol id="ph-check" viewBox="0 0 256 256"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></symbol>
@@ -1066,6 +1083,7 @@ dialog::backdrop{background:rgba(15,26,22,.4);backdrop-filter:blur(3px);-webkit-
     <div class="barra-in">
       <button class="marca" data-scroll="topo" aria-label="Voltar ao início"><b data-brand>Thayse Cavalcante</b><small>psicóloga online</small></button>
       <div class="nav-acoes">
+        <button class="nav-conta" type="button" data-go="login" aria-label="Área da equipe: entrar"><svg class="ph" aria-hidden="true"><use href="#ph-user"/></svg><span class="nav-dica" aria-hidden="true">Área da equipe</span></button>
         <button class="bt bt-cheio bt-sm" data-scroll="agendar">Agendar sessão<svg class="ph" aria-hidden="true"><use href="#ph-arrow-right"/></svg></button>
         <button class="menu-bt" type="button" data-menu="abrir" aria-expanded="false" aria-controls="menuPainel"><span class="menu-rot">Menu</span><span class="menu-ri" aria-hidden="true"><i></i><i></i></span></button>
       </div>
@@ -1089,7 +1107,7 @@ dialog::backdrop{background:rgba(15,26,22,.4);backdrop-filter:blur(3px);-webkit-
     </nav>
     <div class="menu-pe">
       <button class="bt" data-scroll="agendar">Escolher um horário<svg class="ph" aria-hidden="true"><use href="#ph-arrow-right"/></svg></button>
-      <p class="menu-contato"><a id="menuWa" href="#" target="_blank" rel="noopener"><svg class="ph" aria-hidden="true"><use href="#ph-whatsapp-logo"/></svg>WhatsApp</a><a href="mailto:cavalcantethaysepsi@gmail.com"><svg class="ph" aria-hidden="true"><use href="#ph-envelope-simple"/></svg>E-mail</a></p>
+      <p class="menu-contato"><a id="menuWa" href="#" target="_blank" rel="noopener"><svg class="ph" aria-hidden="true"><use href="#ph-whatsapp-logo"/></svg>WhatsApp</a><a href="mailto:cavalcantethaysepsi@gmail.com"><svg class="ph" aria-hidden="true"><use href="#ph-envelope-simple"/></svg>E-mail</a><a href="#/login"><svg class="ph" aria-hidden="true"><use href="#ph-user"/></svg>Área da equipe</a></p>
     </div>
   </div>
 
@@ -1111,6 +1129,7 @@ dialog::backdrop{background:rgba(15,26,22,.4);backdrop-filter:blur(3px);-webkit-
               <button data-scroll="duvidas">Dúvidas</button>
             </div>
             <div class="nav-acoes">
+              <button class="nav-conta" type="button" data-go="login" aria-label="Área da equipe: entrar"><svg class="ph" aria-hidden="true"><use href="#ph-user"/></svg><span class="nav-dica" aria-hidden="true">Área da equipe</span></button>
               <button class="bt bt-linha bt-sm" data-scroll="agendar">Agendar sessão</button>
               <button class="menu-bt" type="button" data-menu="abrir" aria-expanded="false" aria-controls="menuPainel"><span class="menu-rot">Menu</span><span class="menu-ri" aria-hidden="true"><i></i><i></i></span></button>
             </div>
