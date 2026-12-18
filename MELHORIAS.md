@@ -4,8 +4,8 @@ Registro das melhorias do protótipo: o que foi pedido, como foi resolvido e o q
 
 | | |
 |---|---|
-| **Site (demonstração)** | https://demo-agccon.netlify.app |
-| **Repositório** | https://github.com/Abyner9raysson/demo-agcononline |
+| **Site (demonstração)** | https://abyner9raysson.github.io/tcpsi/ |
+| **Repositório** | https://github.com/Abyner9raysson/tcpsi |
 | **Arquivo do protótipo** | `index.html` (versão oficial e mais recente) |
 | **Última atualização** | 18/12/2026 |
 
@@ -17,7 +17,7 @@ Registro das melhorias do protótipo: o que foi pedido, como foi resolvido e o q
 
 | Status | Quantidade |
 |---|---|
-| ✅ Concluídas | 17 |
+| ✅ Concluídas | 20 |
 | ⬜ A fazer | 2 |
 | 🟡 Em definição | 1 |
 | 🔵 Versão 2.0 | 1 |
@@ -123,7 +123,7 @@ Registro das melhorias do protótipo: o que foi pedido, como foi resolvido e o q
 - [x] **Protótipo publicado online, com código versionado**
   - **Pedido:** publicar o protótipo para demonstração, com o código no GitHub.
   - **Solução:**
-    - Código no GitHub e site publicado no Netlify, ligado ao repositório: todo push na branch `main` republica o site sozinho.
+    - Código no GitHub e site publicado no GitHub Pages: a cada push na branch `main`, uma GitHub Action (`.github/workflows/static.yml`) republica o site sozinha, em cerca de 1 minuto.
     - O `index.html` é o protótipo oficial, na última versão, e abre direto, sem página intermediária.
     - As pastas `fonts/` e `img/` precisam ir junto com o `index.html` no repositório: sem elas o site fica sem a fonte e sem as fotos.
 
@@ -138,6 +138,28 @@ Registro das melhorias do protótipo: o que foi pedido, como foi resolvido e o q
     - **A estante:** as 5 cores da paleta viram lombadas de livro; no computador, a rolagem tira um livro de cada vez da prateleira. É o movimento próprio deste site.
     - Seções: atendimentos, como é a primeira sessão, sobre a Thayse, dúvidas e agendamento.
     - Animações leves, com entradas diferentes por seção; com "reduzir movimento" ligado no aparelho, tudo aparece parado.
+
+- [x] **Palavras das lombadas cortadas na estante**
+  - **Problema:** no computador, as palavras escritas na vertical em cada livro ficavam cortadas no fim, em telas mais baixas (ex.: notebook de 650 px de altura).
+  - **Solução:** o tamanho da letra passou a depender também da altura da tela, não só da largura. Conferido em 10 tamanhos de tela: todas as palavras cabem inteiras.
+
+- [x] **Tela de login no formato da referência**
+  - **Pedido:** primeiro, tirar os nomes de pacientes da prévia da agenda na tela de login; depois, refazer a tela inteira no formato da imagem de referência (`template/Login Page.jpeg`).
+  - **Solução:**
+    - Cartão dividido no meio: à esquerda, a frase "Sua **agenda** e seus **atendimentos** online, num lugar só." e a foto da Thayse, com um selo de quantos atendimentos há na agenda do dia (o selo some quando não há nenhum). A prévia com nomes de pacientes saiu.
+    - À direita: nome da marca, "Olá, que bom ter você de volta", e-mail, senha com o olho para mostrar, botão Entrar e "Esqueci minha senha".
+    - Embaixo, os acessos de demonstração (Recepção e Administrador, sem o e-mail escrito nos botões) e a nota de segurança.
+    - Os detalhes da referência nas cores da paleta: listras no canto do cartão, círculo grande e anel com um ponto no fundo.
+    - Diferenças da referência: os campos têm rótulo visível acima ("E-mail", "Senha") e a foto real da Thayse entra no lugar da ilustração.
+    - No celular e no tablet fica só o formulário; no celular, em tela cheia. O olho da senha tem 44 px nas telas de toque.
+
+- [x] **Ícone de usuário no topo para abrir o login**
+  - **Pedido:** colocar no topo do site, de forma suave mas visível, um ícone de usuário que abra o login, para o acesso não ficar só no rodapé.
+  - **Solução:**
+    - Ícone ao lado de "Agendar sessão", no cartão do topo e na barra fixa. Ao passar o mouse aparece um fundo redondo suave e a etiqueta "Área da equipe".
+    - No menu do celular entrou o link "Área da equipe", junto do WhatsApp e do e-mail. O link do rodapé continua.
+    - Em telas de até 400 px, o botão do menu mostra só as duas barras, sem a palavra "Menu", para o ícone caber ao lado. O leitor de tela continua lendo "Menu".
+    - Conferido de 280 a 1728 px de largura: nada se sobrepõe e os três caminhos abrem o login.
 
 - [x] **Dados e textos da Thayse no sistema**
   - **Pedido:** usar os serviços, os contatos e os textos enviados por ela.
@@ -166,7 +188,7 @@ Registro das melhorias do protótipo: o que foi pedido, como foi resolvido e o q
 
 - [x] **Tela de login não cabia em 320 px**
   - **Problema:** o e-mail longo dos botões de demonstração deixava a tela mais larga que o celular, e o navegador encolhia a página inteira.
-  - **Solução:** o e-mail agora quebra de linha quando falta espaço.
+  - **Solução:** o e-mail passou a quebrar de linha quando faltava espaço. Na tela de login nova, os botões de demonstração não mostram mais o e-mail, e a tela cabe em 320 px.
 
 - [x] **Área da equipe confortável no toque**
   - **Problema:** botões menores que 44 px, textos de 10,5 px na barra inferior, campos com letra de 14 px (o iPhone dá zoom ao tocar neles) e a data da agenda cortada em telas estreitas.
