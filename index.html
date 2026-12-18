@@ -544,36 +544,45 @@ html:not(.mov) .linha::before{transform:none}
   .menu-bt{gap:10px}
 }
 
-/* ================= LOGIN ================= */
-.login{min-height:100vh;min-height:100dvh;display:grid;grid-template-columns:1.1fr 1fr}
-.login-art{position:relative;margin:14px;border-radius:28px;overflow:hidden;background:var(--accent);color:#fff;padding:40px;display:flex;flex-direction:column;justify-content:space-between;gap:30px}
-.login-art::before{content:"";position:absolute;inset:auto -120px -160px auto;width:460px;height:460px;border-radius:50%;background:rgba(255,255,255,.07)}
-.login-art .brand{display:flex;align-items:center;gap:10px;font-weight:600}
-.login-art .logo{background:#fff;color:var(--accent)}
-.login-art h2{font:600 clamp(30px,3.2vw,44px)/1.08 var(--serif);margin:0 0 12px;max-width:13ch}
-.login-art p{margin:0;color:rgba(255,255,255,.82);max-width:38ch}
-.prev{position:relative;margin-top:28px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:18px;padding:8px;max-width:420px}
-.prev div{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:10px 12px;border-radius:11px;font-size:13.5px}
-.prev div+div{margin-top:4px}
-.prev div:nth-child(1){background:#fff;color:var(--ink)}
-.prev div:nth-child(2){background:rgba(255,255,255,.9);color:var(--ink);margin-left:14px}
-.prev div:nth-child(3){background:rgba(255,255,255,.7);color:var(--ink);margin-left:28px}
-.prev b{font-variant-numeric:tabular-nums}
-.login-form{display:grid;place-items:center;padding:32px 24px}
-.card-login{width:100%;max-width:400px}
-.back{display:inline-flex;align-items:center;gap:6px;border:0;background:none;color:var(--muted);font-size:14px;padding:8px 0;margin-bottom:18px}
-.back:hover{color:var(--ink)}
-.card-login h1{font-size:28px;letter-spacing:-.025em;margin:18px 0 4px;font-weight:650}
-.card-login .sub{color:var(--muted);margin:0 0 24px}
-.card-login .btn{width:100%;min-height:48px}
-.forgot{display:flex;justify-content:flex-end;margin:-6px 0 14px}
-.demo{margin-top:22px;border:1px dashed #C8D2CD;border-radius:14px;padding:12px 14px;font-size:13px;color:var(--ink2)}
-.demo b{display:block;margin-bottom:8px;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
-.demo button{display:flex;flex-wrap:wrap;width:100%;justify-content:space-between;gap:2px 10px;align-items:center;text-align:left;border:1px solid var(--line);background:#fff;border-radius:10px;padding:9px 12px;margin-top:6px;font-size:13px;min-height:44px}
-.demo button:hover{border-color:var(--accent)}
-.demo button span{color:var(--muted);font-size:12px;min-width:0;overflow-wrap:anywhere}
-.secure{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:16px;font-size:12.5px;color:var(--muted);text-align:center}
-.secure .ic{width:15px;height:15px}
+/* ================= LOGIN =================
+   Formato da referência (template/Login Page.jpeg): um cartão no centro
+   da tela, metade com a frase e a foto, metade com o formulário. */
+.login{position:relative;min-height:100vh;min-height:100dvh;display:grid;place-items:center;padding:40px 24px;overflow:hidden;background:var(--bg)}
+.login::before{content:"";position:absolute;left:-180px;bottom:-230px;width:540px;height:540px;border-radius:50%;background:#E6DCCB;pointer-events:none}
+.lg-anel{position:absolute;right:-130px;bottom:-150px;width:380px;height:380px;border-radius:50%;border:1.5px solid rgba(128,92,68,.4);pointer-events:none}
+.lg-anel::after{content:"";position:absolute;left:47px;top:47px;width:18px;height:18px;border-radius:50%;background:var(--estabilidade)}
+.lg-cartao{position:relative;z-index:1;width:100%;max-width:1120px;display:grid;grid-template-columns:1fr 1fr;border-radius:20px;overflow:hidden;background:#FBF9F6;box-shadow:0 40px 80px -40px rgba(36,31,25,.35)}
+.lg-arte{display:flex;flex-direction:column;gap:28px;padding:52px 52px 0;background:#EDE4D6}
+.lg-frase{margin:0;max-width:24ch;font:400 clamp(20px,1.75vw,25px)/1.4 var(--sans);color:var(--tinta)}
+.lg-frase b{font-weight:600;color:var(--estabilidade)}
+.lg-foto{position:relative;flex:1;display:flex;align-items:flex-end;justify-content:center;padding-bottom:52px}
+.lg-foto img{display:block;height:min(430px,50vh);width:auto;aspect-ratio:3/4;object-fit:cover;object-position:50% 18%;border-radius:22px;box-shadow:0 30px 50px -30px rgba(36,31,25,.45)}
+.lg-selo{position:absolute;left:6%;bottom:108px;display:flex;flex-direction:column;gap:2px;margin:0;padding:12px 18px;border-radius:12px;background:var(--crescimento);color:#fff;box-shadow:0 16px 30px -14px rgba(36,31,25,.5)}
+.lg-selo[hidden]{display:none}
+.lg-selo b{font-size:16px;font-weight:600;line-height:1.2}
+.lg-selo small{font-size:12.5px;opacity:.9}
+.lg-form{position:relative;display:grid;place-items:center;padding:72px 44px 44px}
+.lg-form::before{content:"";position:absolute;top:20px;right:24px;width:92px;height:30px;background:repeating-linear-gradient(120deg,transparent 0 9px,#D9CBB3 9px 10.5px);pointer-events:none}
+.lg-voltar{position:absolute;top:14px;left:18px;display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 8px;border:0;background:none;color:var(--muted);font:500 14px var(--sans);cursor:pointer}
+.lg-voltar:hover{color:var(--tinta)}
+.lg-voltar .ph{width:16px;height:16px}
+.lg-col{width:100%;max-width:360px}
+.lg-marca{display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:22px;font:600 16px var(--sans);color:var(--tinta)}
+.lg-mono{display:grid;place-items:center;width:30px;height:30px;border-radius:8px;background:var(--estabilidade);color:#fff;font-size:12px;font-weight:600;letter-spacing:.04em}
+.lg-col h1{margin:0;text-align:center;font:600 24px/1.25 var(--sans);letter-spacing:-.015em;color:var(--tinta)}
+.lg-sub{margin:8px 0 28px;text-align:center;font-size:14px;color:var(--muted)}
+.lg-entrar{width:100%;min-height:48px;margin-top:4px;border:0;border-radius:12px;background:var(--estabilidade);color:#fff;font:600 15px var(--sans);cursor:pointer}
+.lg-entrar:hover{background:var(--base)}
+.lg-entrar:disabled{opacity:.6;cursor:not-allowed}
+.lg-esqueci-l{display:flex;justify-content:flex-end;margin-top:4px}
+.lg-esqueci{min-height:44px;padding:0 2px;border:0;background:none;color:var(--estabilidade);font:600 13.5px var(--sans);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.lg-demo{margin-top:14px}
+.lg-demo p{margin:0 0 10px;font-size:13px;color:var(--muted)}
+.lg-demo-g{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.lg-demo-g button{min-height:44px;padding:0 10px;border:1.5px solid var(--estabilidade);border-radius:10px;background:transparent;color:var(--estabilidade);font:600 14px var(--sans);cursor:pointer}
+.lg-demo-g button:hover{background:#F1EADF}
+.lg-nota{display:flex;align-items:flex-start;gap:8px;margin:24px 0 0;padding-top:18px;border-top:1px solid var(--line);font-size:12.5px;line-height:1.5;color:var(--muted)}
+.lg-nota .ic{width:15px;height:15px;margin-top:2px}
 
 /* ================= APP (shell) ================= */
 .shell{display:grid;grid-template-columns:248px minmax(0,1fr);min-height:100vh;min-height:100dvh;transition:grid-template-columns .2s}
@@ -872,9 +881,8 @@ dialog::backdrop{background:rgba(15,26,22,.4);backdrop-filter:blur(3px);-webkit-
   .cfg{grid-template-columns:1fr}
 }
 @media(max-width:980px){
-  .login{grid-template-columns:1fr}
-  .login-art{display:none}
-  .login-form{place-items:start center;padding:28px 20px calc(28px + var(--sb))}
+  .lg-cartao{grid-template-columns:1fr;max-width:480px}
+  .lg-arte,.lg-anel,.login::before{display:none}
   .lh,.lr{grid-template-columns:minmax(160px,1.4fr) minmax(150px,1.2fr) 110px 80px 118px}
   .lh>:nth-child(6),.lr>:nth-child(6){display:none}
 }
@@ -941,6 +949,13 @@ dialog::backdrop{background:rgba(15,26,22,.4);backdrop-filter:blur(3px);-webkit-
   .tabbar{left:8px;right:8px}
 }
 .input-sm{min-height:38px;font-size:14px}
+@media(max-width:560px){
+  .login{padding:0;place-items:stretch}
+  .lg-cartao{max-width:none;min-height:100vh;min-height:100dvh;border-radius:0;box-shadow:none}
+  .lg-form{place-items:start center;padding:calc(76px + env(safe-area-inset-top,0px)) 20px calc(32px + var(--sb))}
+  .lg-voltar{top:calc(12px + env(safe-area-inset-top,0px));left:12px}
+  .lg-form::before{top:calc(20px + env(safe-area-inset-top,0px));right:18px;width:72px}
+}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 
 /* ---------- horários livres dentro da agenda ---------- */
@@ -994,6 +1009,7 @@ dialog::backdrop{background:rgba(15,26,22,.4);backdrop-filter:blur(3px);-webkit-
   .input,.input-sm,.tipo-r .input{min-height:44px;font-size:16px}
   textarea.input{font-size:16px}
   .tgl::before{content:"";position:absolute;inset:-8px -2px}
+  .pw button{width:44px;height:44px;top:50%;right:2px;transform:translateY(-50%)}
 }
 </style>
 </head>
@@ -1277,36 +1293,36 @@ dialog::backdrop{background:rgba(15,26,22,.4);backdrop-filter:blur(3px);-webkit-
 
 <!-- ============================ LOGIN ============================ -->
 <section id="v-login" class="login hidden">
-  <div class="login-art">
-    <div class="brand"><div class="logo" data-brand-ini>TC</div><span data-brand>Thayse Cavalcante</span></div>
-    <div>
-      <h2>A agenda da clínica, num lugar só.</h2>
-      <p>Agendamentos online, confirmações, lembretes e remarcações, com cada horário conferido contra a agenda real.</p>
-      <div class="prev" aria-hidden="true" id="loginPrev"></div>
-    </div>
-    <span style="font-size:12.5px;opacity:.75">Acesso restrito à equipe cadastrada.</span>
-  </div>
-  <div class="login-form">
-    <form class="card-login" id="loginForm" novalidate autocomplete="on">
-      <button type="button" class="back" data-go=""><svg class="ic"><use href="#i-left"/></svg>Voltar ao site</button>
-      <div class="brand" style="display:flex;align-items:center;gap:10px;font-weight:650"><div class="logo" data-brand-ini>TC</div><span data-brand>Thayse Cavalcante</span></div>
-      <h1>Entrar na área da equipe</h1>
-      <p class="sub">Use o email e a senha cadastrados pelo administrador.</p>
-      <div class="err" id="loginErr" role="alert"><svg class="ic"><use href="#i-alert"/></svg><span id="loginErrTxt"></span></div>
-      <label class="field"><span>Email</span><input class="input" id="lEmail" type="email" inputmode="email" autocomplete="username" autocapitalize="off" spellcheck="false" placeholder="voce@clinica.com.br"></label>
-      <label class="field"><span>Senha</span>
-        <div class="pw"><input class="input" id="lSenha" type="password" autocomplete="current-password" placeholder="Sua senha">
-          <button type="button" data-pw="lSenha" aria-label="Mostrar senha"><svg class="ic"><use href="#i-eye"/></svg></button></div>
-      </label>
-      <div class="forgot"><button type="button" class="lnk" data-act="esqueci">Esqueci minha senha</button></div>
-      <button class="btn primary" id="lBtn" type="submit">Entrar</button>
-      <p class="secure"><svg class="ic"><use href="#i-lock"/></svg>Senha guardada só como hash · bloqueio após 5 tentativas · sessão expira em 30 min sem uso</p>
-      <div class="demo">
-        <b>Acessos de demonstração</b>
-        <button type="button" data-demo="recepcao">Recepção<span>recepcao@thaysecavalcante.com.br</span></button>
-        <button type="button" data-demo="admin">Administrador<span>admin@thaysecavalcante.com.br</span></button>
+  <span class="lg-anel" aria-hidden="true"></span>
+  <div class="lg-cartao">
+    <div class="lg-arte" aria-hidden="true">
+      <p class="lg-frase">Sua <b>agenda</b> e seus <b>atendimentos</b> online, num lugar só.</p>
+      <div class="lg-foto">
+        <img src="img/thayse-retrato-450.jpg" srcset="img/thayse-retrato-450.jpg 450w, img/thayse-retrato-900.jpg 900w" sizes="330px" alt="" width="450" height="600" loading="lazy">
+        <p class="lg-selo" id="lgSelo" hidden></p>
       </div>
-    </form>
+    </div>
+    <div class="lg-form">
+      <button type="button" class="lg-voltar" data-go=""><svg class="ph" aria-hidden="true"><use href="#ph-caret-left"/></svg>Voltar ao site</button>
+      <form class="lg-col" id="loginForm" novalidate autocomplete="on">
+        <div class="lg-marca"><span class="lg-mono" data-brand-ini>TC</span><span data-brand>Thayse Cavalcante</span></div>
+        <h1>Olá, que bom ter você de volta</h1>
+        <p class="lg-sub">Entre com o e-mail e a senha cadastrados pelo administrador.</p>
+        <div class="err" id="loginErr" role="alert"><svg class="ic"><use href="#i-alert"/></svg><span id="loginErrTxt"></span></div>
+        <label class="field"><span>E-mail</span><input class="input" id="lEmail" type="email" inputmode="email" autocomplete="username" autocapitalize="off" spellcheck="false" placeholder="voce@exemplo.com.br"></label>
+        <label class="field"><span>Senha</span>
+          <div class="pw"><input class="input" id="lSenha" type="password" autocomplete="current-password" placeholder="Sua senha">
+            <button type="button" data-pw="lSenha" aria-label="Mostrar senha"><svg class="ic"><use href="#i-eye"/></svg></button></div>
+        </label>
+        <button class="lg-entrar" id="lBtn" type="submit">Entrar</button>
+        <div class="lg-esqueci-l"><button type="button" class="lg-esqueci" data-act="esqueci">Esqueci minha senha</button></div>
+        <div class="lg-demo">
+          <p>Acessos de demonstração</p>
+          <div class="lg-demo-g"><button type="button" data-demo="recepcao">Recepção</button><button type="button" data-demo="admin">Administrador</button></div>
+        </div>
+        <p class="lg-nota"><svg class="ic" aria-hidden="true"><use href="#i-lock"/></svg>Senha guardada só como hash. O acesso é bloqueado após 5 tentativas e a sessão expira após 30 minutos sem uso.</p>
+      </form>
+    </div>
   </div>
 </section>
 
@@ -2054,9 +2070,10 @@ function onWidget(act,v){
 let _travaT;
 function renderLoginPrev(){
   aplicarMarca();
-  const hj=hoje(),it=DB.ag.filter(a=>a.data===hj&&ocupa(a)&&fimAg(a)>agora()).sort((a,b)=>a.hora.localeCompare(b.hora)).slice(0,3);
-  $('#loginPrev').innerHTML=(it.length?it:DB.ag.filter(a=>a.data>hj&&ocupa(a)).sort((a,b)=>(a.data+a.hora).localeCompare(b.data+b.hora)).slice(0,3))
-    .map(a=>`<div><span></span><b>${a.hora}</b></div>`).join('');
+  /* selo sobre a foto: quantos atendimentos há na agenda de hoje (some se não houver) */
+  const n=DB.ag.filter(a=>a.data===hoje()&&ocupa(a)).length,selo=$('#lgSelo');
+  selo.hidden=!n;
+  if(n)selo.innerHTML=`<b>${n} ${n===1?'atendimento':'atendimentos'}</b><small>na agenda de hoje</small>`;
 }
 function loginErro(m){$('#loginErrTxt').textContent=m;$('#loginErr').classList.add('show')}
 function mostrarTrava(em){
