@@ -2157,10 +2157,12 @@ const mostrarLivres=()=>!!(A.livres&&['dia','semana','mes'].includes(A.modo)&&pr
 /* antecedência 0: é o que a recepção consegue encaixar, como no novo agendamento */
 const livresBrutos=(p,ds)=>p&&p.ativo?slotsLivres(p,ds,{antec:0}).map(toMin):[];
 const livresDe=(p,ds)=>mostrarLivres()?livresBrutos(p,ds):[];
-/* dias do período que está na tela, para a contagem da aba */
+/* dias do período que está na tela, para a contagem da aba.
+   No celular a semana mostra a lista de um dia só, então conta só esse dia. */
+const contaDoDia=()=>A.modo==='dia'||(A.modo==='semana'&&isMob());
 function diasNaTela(){
   const d=pdate(A.data);
-  if(A.modo==='dia')return [A.data];
+  if(contaDoDia())return [A.data];
   if(A.modo==='semana'){const s=segunda(d);return Array.from({length:7},(_,i)=>ymd(addD(s,i)))}
   const n=new Date(d.getFullYear(),d.getMonth()+1,0).getDate();return Array.from({length:n},(_,i)=>ymd(new Date(d.getFullYear(),d.getMonth(),i+1)));
 }
@@ -2228,7 +2230,7 @@ function vAgenda(){
   const chips=`<button class="chip${A.fprof.size?'':' on'}" data-fprof="">Todos</button>`+ps.map(p=>`<button class="chip${A.fprof.has(p.id)?' on':''}${p.ativo?'':' off'}" data-fprof="${p.id}"><i style="background:${p.cor}"></i>${esc(profCurto(p))}</button>`).join('');
   const lbp=lembretesPendentes(),lem=A.modo==='lembretes';
   const modos=[['dia','Dia'],['semana','Semana'],['mes','Mês'],['lembretes','Lembretes']];
-  const nLiv=lem||!profsLivres().length?0:contaLivres(),quando=A.modo==='dia'?'neste dia':A.modo==='semana'?'nesta semana':'neste mês';
+  const nLiv=lem||!profsLivres().length?0:contaLivres(),quando=contaDoDia()?'neste dia':A.modo==='semana'?'nesta semana':'neste mês';
   const aba=lem?'':`<button class="disp${A.livres?' on':''}" data-act="livres" aria-pressed="${A.livres}" aria-label="Horários disponíveis: ${nLiv} ${quando}"><i class="disp-ic" aria-hidden="true"></i>Horários disponíveis<span class="disp-n">${nLiv}</span></button>`;
   return topo('Agenda',`<i class="pulse"></i><span>Sincronizada com o site · ${new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})}</span>`,
       `<button class="btn accent" data-act="novo">${ic('plus')}<span>Novo agendamento</span></button>`)+kpis()+bannerFechar()+

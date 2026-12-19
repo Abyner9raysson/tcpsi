@@ -59,7 +59,7 @@ Registro das melhorias do protótipo: o que foi pedido, como foi resolvido e o q
 - [x] **Aba "Horários disponíveis" na Agenda**
   - **Pedido:** no menu da Agenda, mais uma aba para ver os horários ainda disponíveis do dia, nas visões Dia e Semana.
   - **Solução:**
-    - Nova aba **Horários disponíveis** ao lado de Dia, Semana e Mês, sempre visível, com o total de horários livres do período na tela (do dia, da semana ou do mês). Na visão Lembretes ela não aparece.
+    - Nova aba **Horários disponíveis** ao lado de Dia, Semana e Mês, sempre visível, com o total de horários livres do período na tela (do dia, da semana ou do mês). No celular, na visão Semana, o número acompanha o dia selecionado na faixa, porque a lista embaixo é desse dia. Na visão Lembretes a aba não aparece.
     - Funciona com qualquer filtro, inclusive "Todos". Antes, os horários livres só apareciam com um único profissional selecionado, e o botão ficava escondido.
     - No dia de hoje, só entram os horários que ainda não passaram.
     - **Dia:** horários livres tracejados na coluna de cada profissional. **Semana:** tracejados na grade; com mais de um profissional, entram na coluna de cada dia, em ordem de hora e com a cor do profissional. **Mês:** contagem por dia. **Celular:** os horários livres do dia aparecem como botões acima da lista.
