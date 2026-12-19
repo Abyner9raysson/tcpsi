@@ -983,6 +983,19 @@ dialog::backdrop{background:rgba(15,26,22,.4);backdrop-filter:blur(3px);-webkit-
 .slotfree{display:inline-flex;align-items:center;gap:6px;border:1px dashed var(--accent);background:var(--accent-soft);color:var(--accent-ink);border-radius:999px;padding:8px 13px;font:650 12.5px/1 var(--sans);font-variant-numeric:tabular-nums}
 .slotfree:hover{background:var(--accent);color:#fff}
 .mlv{display:block;font-size:11px;font-weight:650;color:var(--accent-ink);margin-top:2px}
+/* aba "Horários disponíveis": desligada é um contorno tracejado discreto; ligada, ganha o fundo dos horários livres */
+.disp{display:inline-flex;align-items:center;gap:8px;min-height:42px;padding:0 8px 0 14px;border:1px dashed var(--line);border-radius:12px;background:#fff;font:600 13.5px/1 var(--sans);color:var(--ink2);white-space:nowrap;cursor:pointer}
+.disp:hover{border-color:var(--accent);color:var(--accent-ink)}
+.disp.on{border-color:var(--accent);background:var(--accent-soft);color:var(--accent-ink)}
+.disp-ic{flex:none;width:12px;height:12px;border-radius:4px;border:1.5px dashed currentColor}
+.disp.on .disp-ic{border-style:solid;background:currentColor}
+.disp-n{display:inline-grid;place-items:center;min-width:26px;height:24px;padding:0 7px;border-radius:99px;background:var(--line2);color:var(--ink2);font-size:12px;font-weight:700;font-variant-numeric:tabular-nums}
+.disp.on .disp-n{background:#fff;color:var(--accent-ink)}
+.wkchip.wklivre{background:var(--accent-soft);border:1px dashed var(--accent);border-left:3px solid var(--c);color:var(--accent-ink)}
+.wkchip.wklivre:hover{background:var(--accent);color:#fff}
+.free-quem{display:inline-flex;align-items:center;gap:6px;width:100%;font-size:12.5px;font-weight:650;color:var(--ink2)}
+.free-quem i{width:8px;height:8px;border-radius:50%}
+@media(max-width:820px){.tools .disp{width:100%;justify-content:center}}
 
 /* ---------- banner de aviso operacional ---------- */
 .banner{display:flex;gap:10px;align-items:center;flex-wrap:wrap;background:var(--warn-soft);border:1px solid #F3D9B4;border-radius:16px;padding:12px 16px;margin-bottom:14px;font-size:13px;color:#7A3A06}
@@ -1022,7 +1035,7 @@ dialog::backdrop{background:rgba(15,26,22,.4);backdrop-filter:blur(3px);-webkit-
   .btn,.btn.sm{min-height:44px}
   .icon-btn.sm{width:44px;height:44px}
   .apphdr .avatar{width:44px;height:44px}
-  .seg button,button.chip,.days button,.back{min-height:44px}
+  .seg button,button.chip,.days button,.back,.disp{min-height:44px}
   .sw button{width:44px;height:44px}
   .input,.input-sm,.tipo-r .input{min-height:44px;font-size:16px}
   textarea.input{font-size:16px}
@@ -2134,14 +2147,24 @@ function entrar(e){
 /* =====================================================================
    SISTEMA INTERNO
    ===================================================================== */
-const A={view:'agenda',modo:null,data:hoje(),fprof:new Set(),drawer:null,livres:true,
+const A={view:'agenda',modo:null,data:hoje(),fprof:new Set(),drawer:null,livres:localStorage.getItem('tcpsi_livres')==='1',
   lista:{q:'',status:'todos',prof:'',periodo:'prox30',lim:40}};
-/* profissional em foco: só com UM profissional selecionado a agenda mostra,
-   além dos atendimentos, os horários ainda livres da janela dele */
-const profFoco=()=>A.fprof.size===1?prof([...A.fprof][0]):null;
-const mostrarLivres=()=>!!(A.livres&&profFoco());
+/* aba "Horários disponíveis": com ela ligada, a agenda mostra, além dos
+   atendimentos, os horários ainda livres de cada profissional filtrado
+   (no dia de hoje, só os que ainda não passaram) */
+const profsLivres=()=>profsFiltro().filter(p=>p.ativo);
+const mostrarLivres=()=>!!(A.livres&&['dia','semana','mes'].includes(A.modo)&&profsLivres().length);
 /* antecedência 0: é o que a recepção consegue encaixar, como no novo agendamento */
-const livresDe=(p,ds)=>(mostrarLivres()&&p)?slotsLivres(p,ds,{antec:0}).map(toMin):[];
+const livresBrutos=(p,ds)=>p&&p.ativo?slotsLivres(p,ds,{antec:0}).map(toMin):[];
+const livresDe=(p,ds)=>mostrarLivres()?livresBrutos(p,ds):[];
+/* dias do período que está na tela, para a contagem da aba */
+function diasNaTela(){
+  const d=pdate(A.data);
+  if(A.modo==='dia')return [A.data];
+  if(A.modo==='semana'){const s=segunda(d);return Array.from({length:7},(_,i)=>ymd(addD(s,i)))}
+  const n=new Date(d.getFullYear(),d.getMonth()+1,0).getDate();return Array.from({length:n},(_,i)=>ymd(new Date(d.getFullYear(),d.getMonth(),i+1)));
+}
+const contaLivres=()=>{const ps=profsLivres();return diasNaTela().reduce((t,ds)=>t+ps.reduce((u,p)=>u+livresBrutos(p,ds).length,0),0)};
 function pendentesFuturos(){const hj=hoje();return DB.ag.filter(a=>a.status==='pendente'&&a.data>=hj).length}
 function renderShell(){
   const u=eu(),adm=u.perfil==='admin',np=pendentesFuturos();
@@ -2203,24 +2226,25 @@ function vAgenda(){
   if(!A.modo)A.modo=isMob()?'dia':'semana';
   const ps=DB.profissionais.filter(p=>p.ativo||DB.ag.some(a=>a.profId===p.id));
   const chips=`<button class="chip${A.fprof.size?'':' on'}" data-fprof="">Todos</button>`+ps.map(p=>`<button class="chip${A.fprof.has(p.id)?' on':''}${p.ativo?'':' off'}" data-fprof="${p.id}"><i style="background:${p.cor}"></i>${esc(profCurto(p))}</button>`).join('');
-  const lbp=lembretesPendentes(),lem=A.modo==='lembretes',foco=profFoco();
+  const lbp=lembretesPendentes(),lem=A.modo==='lembretes';
   const modos=[['dia','Dia'],['semana','Semana'],['mes','Mês'],['lembretes','Lembretes']];
-  const tLivres=foco?`<button class="chip${A.livres?' on':''}" data-act="livres" aria-pressed="${A.livres}">${ic('clock')}Horários livres de ${esc(profCurto(foco))}</button>`:'';
+  const nLiv=lem||!profsLivres().length?0:contaLivres(),quando=A.modo==='dia'?'neste dia':A.modo==='semana'?'nesta semana':'neste mês';
+  const aba=lem?'':`<button class="disp${A.livres?' on':''}" data-act="livres" aria-pressed="${A.livres}" aria-label="Horários disponíveis: ${nLiv} ${quando}"><i class="disp-ic" aria-hidden="true"></i>Horários disponíveis<span class="disp-n">${nLiv}</span></button>`;
   return topo('Agenda',`<i class="pulse"></i><span>Sincronizada com o site · ${new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})}</span>`,
       `<button class="btn accent" data-act="novo">${ic('plus')}<span>Novo agendamento</span></button>`)+kpis()+bannerFechar()+
     `<div class="panel">
       <div class="tools">
         ${lem?`<div class="datenav"><b>Disparo de lembretes</b></div>`:`<div class="datenav"><button class="icon-btn sm" data-nav="-1" aria-label="Anterior">${ic('left')}</button><button class="btn sm" data-nav="0">Hoje</button><button class="icon-btn sm" data-nav="1" aria-label="Próximo">${ic('right')}</button><b>${esc(rotuloData())}</b></div>`}
         <span class="sp"></span>
-        <div class="seg" role="group" aria-label="Visualização">${modos.map(([m,l])=>`<button class="${A.modo===m?'on':''}" data-modo="${m}">${l}${m==='lembretes'&&lbp?` <span class="bdg">${lbp}</span>`:''}</button>`).join('')}</div>
+        <div class="seg" role="group" aria-label="Visualização">${modos.map(([m,l])=>`<button class="${A.modo===m?'on':''}" data-modo="${m}">${l}${m==='lembretes'&&lbp?` <span class="bdg">${lbp}</span>`:''}</button>`).join('')}</div>${aba}
       </div>
-      ${lem?'':`<div class="tools2"><div class="chips">${chips}${tLivres}</div><span class="sp"></span>
+      ${lem?'':`<div class="tools2"><div class="chips">${chips}</div><span class="sp"></span>
         <div class="legend"><span><i style="background:var(--warn-soft);outline:1px dashed #E0A15A"></i>Pendente</span><span><i style="background:var(--accent-soft)"></i>Confirmado</span><span><i style="background:#E8ECEA;opacity:.7"></i>Realizado / faltou</span>${mostrarLivres()?`<span><i style="background:var(--accent-soft);outline:1px dashed var(--accent)"></i>Livre</span>`:''}</div></div>`}
       <div id="agBody">${corpoAgenda()}</div>
     </div>`;
 }
 function corpoAgenda(){
-  const pids=profsFiltro().map(p=>p.id),foco=profFoco();
+  const pids=profsFiltro().map(p=>p.id),pf=profsFiltro(),foco=pf.length===1?pf[0]:null;
   if(A.modo==='lembretes')return vistaLembretes();
   if(A.modo==='mes')return gradeMes(pids);
   if(isMob()){
@@ -2237,8 +2261,8 @@ function corpoAgenda(){
   }
   const ds=A.data,ps=profsFiltro().filter(p=>atende(p,ds)||agsDia(ds,[p.id]).length);
   if(!ps.length)return `<div class="empty"><b>Ninguém atende neste dia</b>${bloqueio(null,ds)?esc(bloqueio(null,ds).motivo):'Escolha outro dia ou outro profissional.'}</div>`;
-  return gradeHoras(ps.map(p=>{const b=bloqueio(p.id,ds);const its=agsDia(ds,[p.id]);const lv=(foco&&foco.id===p.id)?livresDe(p,ds):[];
-    return {label:p.nome,sub:b?`Bloqueado · ${b.motivo}`:atende(p,ds)?`${p.inicio}–${p.fim} · ${its.length} agendados${lv.length?` · ${lv.length} livres`:''}`:'Não atende',ds,hoje:ds===hoje(),itens:its,fech:b?b.motivo:(!atende(p,ds)?'Não atende neste dia':''),cor:p.cor,livres:lv,pid:p.id,dur:+p.duracao}}));
+  return gradeHoras(ps.map(p=>{const b=bloqueio(p.id,ds);const its=agsDia(ds,[p.id]);const lv=livresDe(p,ds);
+    return {label:p.nome,sub:b?`Bloqueado · ${b.motivo}`:atende(p,ds)?`${p.inicio}–${p.fim} · ${its.length} agendados${mostrarLivres()&&p.ativo?` · ${lv.length} livres`:''}`:'Não atende',ds,hoje:ds===hoje(),itens:its,fech:b?b.motivo:(!atende(p,ds)?'Não atende neste dia':''),cor:p.cor,livres:lv,pid:p.id,dur:+p.duracao}}));
 }
 function faixas(itens){
   const arr=itens.map(a=>({a,s:toMin(a.hora),e:fimAg(a)})).sort((x,y)=>x.s-y.s),out=[];let cl=[],fim=-1;
@@ -2262,12 +2286,17 @@ function gradeHoras(cols){
 function semanaColunas(dias,pids){
   const hj=hoje(),LIM=12;
   const cols=dias.map(ds=>{
-    const d=pdate(ds),its=agsDia(ds,pids),b=bloqueio(null,ds),vis=its.slice(0,LIM);
-    const chips=vis.map(a=>{const p=prof(a.profId);
-      return `<button class="wkchip st-${a.status}" data-ag="${a.id}" style="--c:${p?.cor||'#888'}" aria-label="${a.hora} ${esc(a.paciente)} com ${esc(profCurto(p))}, ${rotStatus(a.status)}"><b>${a.hora}</b><span>${esc(nCurto(a.paciente))}</span></button>`}).join('');
-    const extra=its.length>LIM?`<button class="wkcol-m" data-mdia="${ds}">+${its.length-LIM} no dia</button>`:'';
-    const corpo=b?`<div class="wkbloq">${esc(b.motivo)}</div>`:(its.length?chips+extra:'<div class="wkcol-v">sem agendamentos</div>');
-    return `<div class="wkcol"><button class="wkcol-h${ds===hj?' hoje':''}" data-mdia="${ds}"><b>${DS[d.getDay()]} ${d.getDate()}</b><small>${its.length?`${its.length} agendados`:'livre'}</small></button><div class="wkcol-b">${corpo}</div></div>`;
+    const d=pdate(ds),its=agsDia(ds,pids),b=bloqueio(null,ds);
+    const ent=its.map(a=>{const p=prof(a.profId);
+      return {m:toMin(a.hora),h:`<button class="wkchip st-${a.status}" data-ag="${a.id}" style="--c:${p?.cor||'#888'}" aria-label="${a.hora} ${esc(a.paciente)} com ${esc(profCurto(p))}, ${rotStatus(a.status)}"><b>${a.hora}</b><span>${esc(nCurto(a.paciente))}</span></button>`}});
+    let nlv=0;
+    profsLivres().forEach(p=>livresDe(p,ds).forEach(m=>{nlv++;ent.push({m,h:`<button class="wkchip wklivre" data-livre="${p.id}|${ds}|${toHH(m)}" style="--c:${p.cor}" aria-label="${toHH(m)} livre com ${esc(profCurto(p))}, agendar"><b>${toHH(m)}</b><span>livre · ${esc(profCurto(p))}</span></button>`})}));
+    ent.sort((x,y)=>x.m-y.m);
+    const chips=ent.slice(0,LIM).map(e=>e.h).join('');
+    const extra=ent.length>LIM?`<button class="wkcol-m" data-mdia="${ds}">+${ent.length-LIM} no dia</button>`:'';
+    const corpo=b?`<div class="wkbloq">${esc(b.motivo)}</div>`:(ent.length?chips+extra:'<div class="wkcol-v">sem agendamentos</div>');
+    const sub=[its.length?`${its.length} agendados`:'',mostrarLivres()?`${nlv} livres`:''].filter(Boolean).join(' · ')||'livre';
+    return `<div class="wkcol"><button class="wkcol-h${ds===hj?' hoje':''}" data-mdia="${ds}"><b>${DS[d.getDay()]} ${d.getDate()}</b><small>${sub}</small></button><div class="wkcol-b">${corpo}</div></div>`;
   }).join('');
   return `<div class="wkcols" style="--n:${dias.length}">${cols}</div>`;
 }
@@ -2282,11 +2311,12 @@ function listaDia(ds,pids){
   const hd=`<div class="dl-day">${esc(fLonga(ds).replace(/^./,c=>c.toUpperCase()))} · ${at.length} ${at.length===1?'agendamento':'agendamentos'}</div>`;
   if(!at.length&&!canc.length&&!mostrarLivres())return hd+`<div class="empty"><b>${b?esc(b.motivo):'Agenda livre'}</b>${b?'Clínica fechada neste dia.':'Nenhum agendamento neste dia.'}</div>`;
   const item=a=>{const p=prof(a.profId);return `<button class="dl-it st-${a.status}" data-ag="${a.id}"><span class="dl-t"><b>${a.hora}</b><small>${toHH(fimAg(a))}</small></span><span class="dl-bar" style="--c:${p?.cor||'#888'}"></span><span class="dl-m"><b>${esc(a.paciente)}</b><small>${esc(profCurto(p))} · ${esc(servNome(a.servico))}</small></span><span class="pill st-${a.status}">${rotStatus(a.status)}</span></button>`};
-  const hj=hoje(),n=agora(),foco=profFoco(),lv=livresDe(foco,ds);
+  const hj=hoje(),n=agora(),pl=profsLivres(),varios=pl.length>1;
   let h=hd;
-  if(mostrarLivres())h+=lv.length
-    ? `<div class="freewrap">${lv.map(m=>`<button class="slotfree" data-livre="${foco.id}|${ds}|${toHH(m)}">${ic('plus')}${toHH(m)}</button>`).join('')}</div>`
-    : `<div class="freewrap"><span class="muted" style="font-size:12.5px">Nenhum horário livre de ${esc(profCurto(foco))} neste dia.</span></div>`;
+  if(mostrarLivres())pl.forEach(p=>{const lv=livresDe(p,ds);
+    h+=`<div class="freewrap">${varios?`<span class="free-quem"><i style="background:${p.cor}"></i>${esc(profCurto(p))}</span>`:''}${lv.length
+      ? lv.map(m=>`<button class="slotfree" data-livre="${p.id}|${ds}|${toHH(m)}" aria-label="${toHH(m)} livre${varios?' com '+esc(profCurto(p)):''}, agendar">${ic('plus')}${toHH(m)}</button>`).join('')
+      : `<span class="muted" style="font-size:12.5px">${ds<hj?'Dia que já passou.':`Nenhum horário disponível de ${esc(profCurto(p))} ${ds===hj?'no resto do dia':'neste dia'}.`}</span>`}</div>`});
   h+='<div class="dl">';
   if(ds===hj){const pas=at.filter(a=>fimAg(a)<=n),fut=at.filter(a=>fimAg(a)>n);
     if(fut.length)h+=`<div class="dl-sep">Próximos</div>`+fut.map(item).join('');
@@ -2298,11 +2328,10 @@ function listaDia(ds,pids){
 function gradeMes(pids){
   const d=pdate(A.data),y=d.getFullYear(),m=d.getMonth(),ini=segunda(new Date(y,m,1)),ult=new Date(y,m+1,0),sem=Math.ceil(((ult-ini)/864e5+1)/7),hj=hoje();
   let h=['Seg','Ter','Qua','Qui','Sex','Sáb','Dom'].map(x=>`<div class="mh">${x}</div>`).join('');
-  const foco=profFoco();
   for(let i=0;i<sem*7;i++){
     const dd=addD(ini,i),ds=ymd(dd),its=agsDia(ds,pids),pend=its.filter(a=>a.status==='pendente').length,b=bloqueio(null,ds);
     const lin=its.slice(0,3).map(a=>`<span class="me1${a.status==='pendente'?' pend':''}"><i style="background:${prof(a.profId)?.cor}"></i><span>${a.hora} ${esc(nCurto(a.paciente))}</span></span>`).join('');
-    const nlv=mostrarLivres()?livresDe(foco,ds).length:0;
+    const nlv=mostrarLivres()?profsLivres().reduce((t,p)=>t+livresDe(p,ds).length,0):0;
     h+=`<button class="mc${dd.getMonth()!==m?' out':''}${ds===hj?' hoje':''}" data-mdia="${ds}" aria-label="${fLonga(ds)}, ${its.length} agendamentos${mostrarLivres()?', '+nlv+' horários livres':''}"><span class="d">${dd.getDate()}</span>${b?`<span class="bl">${esc(b.motivo)}</span>`:''}${lin}${its.length>3?`<span class="more">+${its.length-3} mais</span>`:''}${nlv?`<span class="mlv">${nlv} livres</span>`:''}${its.length?`<span class="mn${pend?' p':''}">${its.length}</span>`:''}</button>`;
   }
   return `<div class="mgrid">${h}</div>`;
@@ -2826,7 +2855,7 @@ function painelRegras(){
       ${rg('ban','6 · Bloqueios de agenda',
         'Feriados, folgas e ausências cadastrados em Equipe tiram o dia do site e do calendário da recepção — da clínica toda ou de um profissional. Agendamentos que já existiam no dia não são cancelados sozinhos: o sistema avisa quantos são e eles precisam ser remarcados.')}
       ${rg('eye','7 · Horários livres na agenda interna',
-        'Na Agenda, ao selecionar um único profissional, aparecem também os horários ainda livres dele em cada dia da janela — onde cabe pelo menos o tipo de atendimento mais curto — (tracejados na grade, contagem por dia na semana e no mês). Clicar num horário livre abre o novo agendamento já preenchido com profissional, dia e hora.')}
+        'Na Agenda, a aba "Horários disponíveis" (ao lado de Dia, Semana e Mês) mostra, além dos atendimentos, os horários ainda livres de cada profissional filtrado — onde cabe pelo menos o tipo de atendimento mais curto. No dia de hoje, só os que ainda não passaram. Aparecem tracejados na grade, em lista no celular e como contagem por dia no mês; a aba traz o total do período na tela. Clicar num horário livre abre o novo agendamento já preenchido com profissional, dia e hora.')}
 
       ${grupo('Agendamento pelo site')}
       ${rg('user','8 · Fluxo do paciente',
@@ -2944,7 +2973,7 @@ document.addEventListener('click',e=>{
     else if(k==='ver-pendentes'){A.lista={...A.lista,status:'pendente',periodo:'prox30',q:'',lim:40};location.hash='#/app/agendamentos'}
     else if(k==='ver-fechar'){A.lista={...A.lista,status:'afechar',q:'',lim:40};if(A.view==='agendamentos')refresh();else location.hash='#/app/agendamentos'}
     else if(k==='ver-lembretes'){A.modo='lembretes';if(A.view==='agenda')refresh();else location.hash='#/app/agenda'}
-    else if(k==='livres'){A.livres=!A.livres;refresh()}
+    else if(k==='livres'){A.livres=!A.livres;localStorage.setItem('tcpsi_livres',A.livres?'1':'0');refresh()}
     else if(k==='add-tipo'){syncTipos();R.tipos.push({id:null,nome:'',duracao:+(R.tipos[R.tipos.length-1]?.duracao||30)});tiposUI();previewGrade();$$('#pTipos [data-tn]').pop()?.focus()}
     else if(k==='copiar-lembretes'){const pend=paraLembrar().filter(a=>!a.lembreteEm);const txt=pend.map(a=>`${a.paciente} · ${fTel(a.telefone)}\n${msg('lembrete',a)}`).join('\n\n');navigator.clipboard?.writeText(txt).then(()=>toast(`${pend.length} mensagens copiadas`),()=>toast('Não deu pra copiar. Envie um por um.'))}
     else if(k==='marcar-lembretes'){const pend=paraLembrar().filter(a=>!a.lembreteEm);confirmar('Marcar lembretes como enviados',`${pend.length} ${pend.length===1?'atendimento sai':'atendimentos saem'} da fila. Use só se as mensagens já foram enviadas por fora do sistema.`,'Marcar como enviados',()=>{const em=new Date().toISOString();pend.forEach(a=>{a.lembreteEm=em;registrar(a,'Lembrete marcado como enviado (envio fora do sistema)')});salvar();refresh();toast('Lembretes marcados como enviados')})}

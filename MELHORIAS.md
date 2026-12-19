@@ -17,7 +17,7 @@ Registro das melhorias do protótipo: o que foi pedido, como foi resolvido e o q
 
 | Status | Quantidade |
 |---|---|
-| ✅ Concluídas | 21 |
+| ✅ Concluídas | 22 |
 | ⬜ A fazer | 2 |
 | 🟡 Em definição | 1 |
 | 🔵 Versão 2.0 | 1 |
@@ -51,10 +51,22 @@ Registro das melhorias do protótipo: o que foi pedido, como foi resolvido e o q
 - [x] **Horários livres por profissional na visão de calendário**
   - **Pedido:** ao selecionar um profissional na Agenda, ver os atendimentos dele de forma individual e também os horários disponíveis de cada dia, dentro da janela de atendimento dele.
   - **Solução:**
-    - Com um único profissional selecionado, os horários livres aparecem tracejados nas visões Dia e Semana.
+    - Os horários livres aparecem tracejados nas visões Dia e Semana.
     - Contagem de horários livres por dia nas visões Semana e Mês; no celular, aparecem em lista.
     - Clicar num horário livre abre o novo agendamento já preenchido (profissional, dia e hora).
-    - O botão "Horários livres de…" mostra ou esconde os horários livres.
+    - Hoje eles são ligados e desligados pela aba "Horários disponíveis" (ver o item abaixo). Antes, só um botão que aparecia com um único profissional selecionado fazia isso.
+
+- [x] **Aba "Horários disponíveis" na Agenda**
+  - **Pedido:** no menu da Agenda, mais uma aba para ver os horários ainda disponíveis do dia, nas visões Dia e Semana.
+  - **Solução:**
+    - Nova aba **Horários disponíveis** ao lado de Dia, Semana e Mês, sempre visível, com o total de horários livres do período na tela (do dia, da semana ou do mês). Na visão Lembretes ela não aparece.
+    - Funciona com qualquer filtro, inclusive "Todos". Antes, os horários livres só apareciam com um único profissional selecionado, e o botão ficava escondido.
+    - No dia de hoje, só entram os horários que ainda não passaram.
+    - **Dia:** horários livres tracejados na coluna de cada profissional. **Semana:** tracejados na grade; com mais de um profissional, entram na coluna de cada dia, em ordem de hora e com a cor do profissional. **Mês:** contagem por dia. **Celular:** os horários livres do dia aparecem como botões acima da lista.
+    - Clicar num horário livre abre o novo agendamento já preenchido com profissional, dia e hora.
+    - A escolha (ligada ou desligada) fica guardada no aparelho. Começa desligada.
+    - A regra 7 em Ajustes > Regras e premissas foi atualizada.
+    - Conferido em 1440, 1024, 390 e 320 px: a contagem da aba bate com o que aparece na tela, nada passa da largura da tela e, no celular, a aba tem 44 px de altura.
 
 - [x] **Disparo de lembretes de consultas confirmadas**
   - **Pedido:** uma visualização na Agenda para envio/disparo de lembretes das consultas já confirmadas.
