@@ -790,6 +790,8 @@ button.tile:hover{border-color:var(--accent)}
 .ur-info small{display:block;color:var(--muted);font-size:12.5px}
 .ur-st{display:flex;align-items:center;gap:10px}
 .ur-act{display:flex;gap:6px;justify-content:flex-end;flex-wrap:wrap}
+/* equipe: o status traz o próximo horário ("Próx. Qua, 23/12 08:00"); a coluna cabe o interruptor e o selo inteiros, com respiro antes do Editar */
+.ur-eq{grid-template-columns:minmax(220px,1.3fr) minmax(170px,1fr) 200px auto;column-gap:24px}
 .tgl{position:relative;width:46px;height:28px;border-radius:99px;border:0;background:#CCD5D0;transition:background .2s;flex:none;padding:0}
 .tgl::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:transform .2s;box-shadow:0 1px 3px rgba(0,0,0,.25)}
 .tgl.on{background:var(--ok)}
@@ -2770,7 +2772,7 @@ function vEquipe(){
   const diasTxt=d=>{const o=[1,2,3,4,5,6,0].filter(x=>d.includes(x));const seq=o.map(x=>(x+6)%7);const cont=seq.every((v,i)=>!i||v===seq[i-1]+1);return cont&&o.length>2?`${DS[o[0]]} a ${DS[o[o.length-1]]}`:o.map(x=>DS[x]).join(', ')};
   return topo('Equipe',`<span>Quem atende, quando, quais tipos de atendimento e por quanto tempo. Formato: ${esc(rotFormato())}.</span>`,`<button class="btn" data-act="bloq">${ic('ban')}<span>Bloquear agenda</span></button><button class="btn accent" data-act="novo-prof">${ic('plus')}<span>Novo profissional</span></button>`)+
   `<div class="panel"><div class="panel-h"><div><h2>Profissionais</h2><p>${DB.profissionais.filter(p=>p.ativo).length} ativos</p></div></div>
-    ${DB.profissionais.map(p=>{const nx=p.ativo?proximoLivre(p):null;return `<div class="ur">
+    ${DB.profissionais.map(p=>{const nx=p.ativo?proximoLivre(p):null;return `<div class="ur ur-eq">
       <div class="ur-id"><div class="av" style="background:${p.cor}">${esc(iniciais(p.nome))}</div><div><b>${esc(p.nome)}</b><small>${esc(servNome(p.servico))} · ${esc(p.registro||'sem registro')}</small></div></div>
       <div class="ur-info">${faixaDur(p)} · ${diasTxt(p.dias)}<small>${p.inicio}–${p.fim}${p.almoco?` · intervalo ${p.almoco[0]}–${p.almoco[1]} · tarde a partir de ${voltaIntervalo(p)}`:''}</small><small title="Tipos de atendimento">${esc(tiposDe(p).map(t=>`${t.nome} (${t.duracao} min)`).join(' · '))}</small></div>
       <div class="ur-st"><button class="tgl${p.ativo?' on':''}" role="switch" aria-checked="${p.ativo}" aria-label="Atendendo pelo site" data-tgp="${p.id}"></button><span class="pill ${p.ativo?'ok':'mute'} plain">${p.ativo?(nx?'Próx. '+fRel(nx.ds)+' '+nx.hora:'Agenda cheia'):'Fora do site'}</span></div>
