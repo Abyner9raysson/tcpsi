@@ -7,7 +7,7 @@ Registro das melhorias do protótipo: o que foi pedido, como foi resolvido e o q
 | **Site (demonstração)** | https://abyner9raysson.github.io/tcpsi/ |
 | **Repositório** | https://github.com/Abyner9raysson/tcpsi |
 | **Arquivo do protótipo** | `index.html` (versão oficial e mais recente) |
-| **Última atualização** | 18/12/2026 |
+| **Última atualização** | 19/12/2026 |
 
 **Legenda:** `[x]` concluído e funcional · `[ ]` pendente · ⬜ a fazer · 🟡 em definição · 🔵 planejado para versão futura
 
@@ -17,7 +17,7 @@ Registro das melhorias do protótipo: o que foi pedido, como foi resolvido e o q
 
 | Status | Quantidade |
 |---|---|
-| ✅ Concluídas | 20 |
+| ✅ Concluídas | 21 |
 | ⬜ A fazer | 2 |
 | 🟡 Em definição | 1 |
 | 🔵 Versão 2.0 | 1 |
@@ -102,6 +102,10 @@ Registro das melhorias do protótipo: o que foi pedido, como foi resolvido e o q
     - **Multiprofissional:** cada um na própria sala; o mesmo horário fica livre para vários profissionais.
     - **Espaço individual (1:1):** um atendimento ocupa o horário da agenda inteira.
     - A ocupação da semana respeita o formato escolhido.
+
+- [x] **Selo do próximo horário por trás do botão "Editar"**
+  - **Problema:** na tela Equipe, o selo verde com o próximo horário livre (ex.: "Próx. Seg, 21/12 08:00") ficava por trás do botão "Editar". A coluna do status era estreita demais para o interruptor e o selo juntos.
+  - **Solução:** na tela Equipe, a coluna do status ficou mais larga. O selo cabe inteiro e fica a 28 px do "Editar", quase o mesmo espaço que há entre as informações de horário e o interruptor. Conferido de 821 a 1920 px de largura, inclusive com o texto mais longo possível; no celular, o interruptor, o selo e o "Editar" ficam numa linha, sem encostar. A tela Usuários não mudou, porque lá o selo é curto.
 
 ### 3. Ajustes e documentação do sistema
 
